@@ -1,0 +1,41 @@
+x-runtipi:
+  schema_version: 2
+
+services:
+  opengym:
+    image: ghcr.io/duartesantos8/opengym-web:1.4.7
+    depends_on:
+      opengym-api:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ}
+      - NGINX_PORT=80
+      - BACKEND=opengym-api
+      - PORT=3000
+      - RESOLVER=127.0.0.11
+      - MEDIA_UPLOAD_MAX=112m
+    x-runtipi:
+      is_main: true
+      internal_port: 80
+
+  opengym-api:
+    image: ghcr.io/duartesantos8/opengym-api:1.4.7
+    environment:
+      - TZ=${TZ}
+      - PORT=3000
+      - DATA_DIR=/data
+      - TRUST_PROXY=1
+      - RP_ID=${APP_DOMAIN}
+      - ORIGIN=${APP_PROTOCOL:-http}://${APP_DOMAIN}
+      - RP_NAME=openGym
+      - FIRST_USER_ADMIN=1
+      - PASSWORD_LOGIN=${OPENGYM_PASSWORD_LOGIN:-false}
+      - INVITE_ONLY=${OPENGYM_INVITE_ONLY:-false}
+    volumes:
+      - ${APP_DATA_DIR}/data/data:/data
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

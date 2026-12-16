@@ -1,0 +1,43 @@
+x-runtipi:
+  schema_version: 2
+
+services:
+  kan:
+    image: ghcr.io/kanbn/kan:0.9.0
+    depends_on:
+      kan-migrate:
+        condition: service_completed_successfully
+    environment:
+      - TZ=${TZ}
+      - NEXT_PUBLIC_BASE_URL=${APP_PROTOCOL:-http}://${APP_DOMAIN}
+      - BETTER_AUTH_SECRET=${KAN_BETTER_AUTH_SECRET}
+      - POSTGRES_URL=postgresql://kan:${KAN_DB_PASSWORD}@kan-db:5432/kan_db
+      - NEXT_PUBLIC_ALLOW_CREDENTIALS=true
+      - NEXT_PUBLIC_DISABLE_SIGN_UP=${KAN_DISABLE_SIGN_UP:-false}
+    x-runtipi:
+      is_main: true
+      internal_port: 3000
+
+  kan-migrate:
+    image: ghcr.io/kanbn/kan-migrate:0.9.0
+    restart: "no"
+    depends_on:
+      kan-db:
+        condition: service_healthy
+    environment:
+      - POSTGRES_URL=postgresql://kan:${KAN_DB_PASSWORD}@kan-db:5432/kan_db
+
+  kan-db:
+    image: postgres:15-alpine
+    environment:
+      - TZ=${TZ}
+      - POSTGRES_DB=kan_db
+      - POSTGRES_USER=kan
+      - POSTGRES_PASSWORD=${KAN_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kan -d kan_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 10

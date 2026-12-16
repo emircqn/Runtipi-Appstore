@@ -1,0 +1,60 @@
+x-runtipi:
+  schema_version: 2
+
+services:
+  immich:
+    image: ghcr.io/immich-app/immich-server:v3.4.2
+    depends_on:
+      immich-redis:
+        condition: service_healthy
+      immich-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ}
+      - NODE_ENV=production
+      - DB_HOSTNAME=immich-db
+      - DB_USERNAME=immich
+      - DB_PASSWORD=${IMMICH_DB_PASSWORD}
+      - DB_DATABASE_NAME=immich
+      - REDIS_HOSTNAME=immich-redis
+      - JWT_SECRET=${IMMICH_JWT_SECRET}
+    volumes:
+      - ${ROOT_FOLDER_HOST}/media/data/images/immich:/usr/src/app/upload
+    x-runtipi:
+      is_main: true
+      internal_port: 2283
+
+  immich-machine-learning:
+    image: ghcr.io/immich-app/immich-machine-learning:v3.4.2
+    depends_on:
+      immich-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ}
+      - NODE_ENV=production
+    volumes:
+      - ${APP_DATA_DIR}/data/ml-cache:/cache
+
+  immich-redis:
+    image: redis:7.4-alpine
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  immich-db:
+    image: ghcr.io/immich-app/postgres:14-vectorchord0.3.0-pgvectors0.2.0
+    environment:
+      - TZ=${TZ}
+      - POSTGRES_PASSWORD=${IMMICH_DB_PASSWORD}
+      - POSTGRES_USER=immich
+      - POSTGRES_DB=immich
+      - POSTGRES_INITDB_ARGS=--data-checksums
+    volumes:
+      - ${APP_DATA_DIR}/data/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U immich -d immich"]
+      interval: 10s
+      timeout: 5s
+      retries: 10

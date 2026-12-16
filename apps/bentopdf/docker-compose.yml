@@ -1,0 +1,12 @@
+x-runtipi:
+  schema_version: 2
+
+services:
+  bentopdf:
+    image: ghcr.io/alam00000/bentopdf-simple:2.8.12
+    environment:
+      - TZ=${TZ}
+      - DISABLE_IPV6=true
+    x-runtipi:
+      is_main: true
+      internal_port: 8080

@@ -1,0 +1,9 @@
+x-runtipi:
+  schema_version: 2
+
+services:
+  it-tools:
+    image: corentinth/it-tools:latest
+    x-runtipi:
+      is_main: true
+      internal_port: 80

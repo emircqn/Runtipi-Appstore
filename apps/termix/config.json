@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "termix",
+  "name": "Termix",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8305,
+  "version": "26.12.1",
+  "tipi_version": 1,
+  "short_desc": "Modern self-hosted Web SSH, SFTP file manager, and server management platform.",
+  "description": "Open-source, self-hosted server management platform featuring tabbed/split SSH terminals, built-in SFTP file management, SSH tunneling, Docker inspection, and AES-256-GCM encryption.",
+  "author": "Luke Gustafson",
+  "source": "https://github.com/Termix-SSH/Termix",
+  "website": "https://termix.site",
+  "categories": ["development", "utilities"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797415200000,
+  "updated_at": 1797415200000,
+  "form_fields": []
+}

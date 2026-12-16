@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "it-tools",
+  "name": "IT-Tools",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "port": 8317,
+  "version": "latest",
+  "tipi_version": 1,
+  "short_desc": "Collection of 100+ handy browser-based tools for developers and homelabbers.",
+  "description": "Self-hosted toolbox of over 100 developer, networking, cryptography, QR code, JSON/YAML, and conversion utilities running entirely inside your browser.",
+  "author": "Corentin Thomasset",
+  "source": "https://github.com/CorentinTh/it-tools",
+  "website": "https://it-tools.tech/",
+  "categories": ["development", "utilities"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797415200000,
+  "updated_at": 1797415200000,
+  "form_fields": []
+}

@@ -1,0 +1,63 @@
+{
+  "_comment": "Auto-update policy per app/service. Database and cache services are locked to 'none' to prevent breaking upgrades.",
+  "_default": {
+    "lock": "minor"
+  },
+  "home-assistant": {
+    "images": {
+      "home-assistant": { "lock": "minor" },
+      "hacs-init": { "lock": "none" }
+    }
+  },
+  "nextcloud": {
+    "images": {
+      "nextcloud": { "lock": "patch" },
+      "cron": { "lock": "patch" },
+      "db-nextcloud": { "lock": "none" },
+      "redis-nextcloud": { "lock": "none" }
+    }
+  },
+  "immich": {
+    "images": {
+      "immich": { "lock": "minor" },
+      "immich-machine-learning": { "lock": "minor" },
+      "immich-db": { "lock": "none" },
+      "immich-redis": { "lock": "none" }
+    }
+  },
+  "karakeep": {
+    "images": {
+      "karakeep": { "lock": "minor" },
+      "karakeep-chrome": { "lock": "none" },
+      "karakeep-meilisearch": { "lock": "none" }
+    }
+  },
+  "opengym": {
+    "images": {
+      "opengym": { "lock": "minor" },
+      "opengym-api": { "lock": "minor" }
+    }
+  },
+  "paperless-ngx": {
+    "images": {
+      "paperless-ngx": { "lock": "minor" },
+      "paperless-db": { "lock": "none" },
+      "paperless-redis": { "lock": "none" },
+      "paperless-gotenberg": { "lock": "patch" },
+      "paperless-tika": { "lock": "none" }
+    }
+  },
+  "kan": {
+    "images": {
+      "kan": { "lock": "minor" },
+      "kan-migrate": { "lock": "minor" },
+      "kan-db": { "lock": "none" }
+    }
+  },
+  "shlink": {
+    "images": {
+      "shlink": { "lock": "minor" },
+      "shlink-db": { "lock": "none" }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "beszel",
+  "name": "Beszel",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8310,
+  "version": "0.21.2",
+  "tipi_version": 1,
+  "short_desc": "Ultra-lightweight server and Docker resource monitoring hub (~15 MB RAM).",
+  "description": "Lightweight server monitoring hub with historical CPU, memory, disk, temperature, and Docker container statistics plus configurable alerts.",
+  "author": "henrygd",
+  "source": "https://github.com/henrygd/beszel",
+  "website": "https://beszel.dev",
+  "categories": ["utilities", "network"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797415200000,
+  "updated_at": 1797415200000,
+  "form_fields": []
+}

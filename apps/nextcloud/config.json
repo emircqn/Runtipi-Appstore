@@ -1,0 +1,101 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "nextcloud",
+  "name": "Nextcloud",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8302,
+  "version": "35.0.4",
+  "tipi_version": 1,
+  "short_desc": "Official Nextcloud pre-tuned with OPcache, Redis, Postgres 17, Cron, and zero admin warnings.",
+  "description": "Self-hosted productivity and cloud storage platform using the official Nextcloud image, pre-configured for all-green security and setup checks on any hardware.",
+  "author": "Nextcloud GmbH",
+  "source": "https://github.com/nextcloud/server",
+  "website": "https://nextcloud.com",
+  "categories": ["data"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797415200000,
+  "updated_at": 1797415200000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Admin Username",
+      "min": 3,
+      "max": 50,
+      "required": true,
+      "env_variable": "NEXTCLOUD_ADMIN_USER"
+    },
+    {
+      "type": "password",
+      "label": "Admin Password",
+      "min": 10,
+      "max": 64,
+      "required": true,
+      "env_variable": "NEXTCLOUD_ADMIN_PASSWORD"
+    },
+    {
+      "type": "text",
+      "label": "PHP Memory Limit",
+      "hint": "Choose based on your host RAM (512M recommended for Raspberry Pi 2-4GB, 1G-4G for PCs/servers).",
+      "default": "512M",
+      "required": false,
+      "env_variable": "NEXTCLOUD_PHP_MEMORY_LIMIT",
+      "options": [
+        { "label": "512M (Raspberry Pi / 2-4GB RAM)", "value": "512M" },
+        { "label": "1G (8GB RAM)", "value": "1G" },
+        { "label": "2G (PC / Server)", "value": "2G" },
+        { "label": "4G (High-Memory Server)", "value": "4G" }
+      ]
+    },
+    {
+      "type": "text",
+      "label": "Max Upload File Size",
+      "hint": "Maximum file size for single uploads.",
+      "default": "10G",
+      "required": false,
+      "env_variable": "NEXTCLOUD_PHP_UPLOAD_LIMIT",
+      "options": [
+        { "label": "2 GB", "value": "2G" },
+        { "label": "10 GB (Recommended)", "value": "10G" },
+        { "label": "32 GB", "value": "32G" }
+      ]
+    },
+    {
+      "type": "text",
+      "label": "Default Phone Region (ISO 2-letter)",
+      "hint": "Two-letter country code such as US, GB, DE, FR, or TR.",
+      "placeholder": "US",
+      "default": "US",
+      "min": 2,
+      "max": 2,
+      "required": false,
+      "env_variable": "NEXTCLOUD_DEFAULT_PHONE_REGION"
+    },
+    {
+      "type": "number",
+      "label": "Maintenance Window Start Hour (UTC, 0-23)",
+      "hint": "Hour in UTC when background jobs run (default: 1 = 01:00 UTC).",
+      "default": 1,
+      "min": 0,
+      "max": 23,
+      "required": false,
+      "env_variable": "NEXTCLOUD_MAINTENANCE_WINDOW"
+    },
+    {
+      "type": "random",
+      "label": "Database Password",
+      "min": 32,
+      "required": false,
+      "env_variable": "NEXTCLOUD_DB_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Redis Password",
+      "min": 32,
+      "required": false,
+      "env_variable": "NEXTCLOUD_REDIS_PASSWORD"
+    }
+  ]
+}

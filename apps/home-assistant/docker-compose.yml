@@ -1,0 +1,35 @@
+x-runtipi:
+  schema_version: 2
+
+services:
+  hacs-init:
+    image: alpine:3.21
+    restart: "no"
+    command:
+      - /bin/sh
+      - -c
+      - |
+        if [ ! -f /config/custom_components/hacs/manifest.json ]; then
+          apk add --no-cache curl unzip &&
+          mkdir -p /config/custom_components/hacs &&
+          curl -fsSL https://github.com/hacs/integration/releases/latest/download/hacs.zip -o /tmp/hacs.zip &&
+          unzip -o /tmp/hacs.zip -d /config/custom_components/hacs &&
+          rm -f /tmp/hacs.zip
+        fi
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+
+  home-assistant:
+    image: ghcr.io/home-assistant/home-assistant:2026.12.2
+    depends_on:
+      hacs-init:
+        condition: service_completed_successfully
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /run/dbus:/run/dbus:ro
+      - ${APP_DATA_DIR}/data/config:/config
+    x-runtipi:
+      is_main: true
+      internal_port: 8123

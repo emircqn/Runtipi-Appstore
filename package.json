@@ -1,0 +1,27 @@
+{
+  "name": "runtipi-appstore",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Curated, pre-tuned, ARM64 & AMD64 ready community App Store for Runtipi.",
+  "scripts": {
+    "test": "bun test",
+    "lint": "biome check --write .",
+    "lint:ci": "biome ci --error-on-warnings --no-errors-on-unmatched .",
+    "update-readme": "bun ./scripts/update-readme.ts",
+    "update-config": "bun ./scripts/update-config.ts"
+  },
+  "dependencies": {
+    "@runtipi/common": "^1.1.3",
+    "arktype": "^2.1.29",
+    "js-yaml": "^4.1.0",
+    "semver": "^7.7.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "@types/bun": "^1.2.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/semver": "^7.5.8",
+    "typescript": "^5.8.0"
+  }
+}

@@ -1,0 +1,37 @@
+x-runtipi:
+  schema_version: 2
+
+services:
+  shlink:
+    image: ghcr.io/shlinkio/shlink:5.1.9
+    depends_on:
+      shlink-db:
+        condition: service_healthy
+    environment:
+      - TZ=${TZ}
+      - DEFAULT_DOMAIN=${APP_DOMAIN}
+      - IS_HTTPS_ENABLED=true
+      - INITIAL_API_KEY=${SHLINK_INITIAL_API_KEY}
+      - DB_DRIVER=postgres
+      - DB_HOST=shlink-db
+      - DB_NAME=shlink
+      - DB_USER=shlink
+      - DB_PASSWORD=${SHLINK_DB_PASSWORD}
+    x-runtipi:
+      is_main: true
+      internal_port: 8080
+
+  shlink-db:
+    image: postgres:17-alpine
+    environment:
+      - TZ=${TZ}
+      - POSTGRES_DB=shlink
+      - POSTGRES_USER=shlink
+      - POSTGRES_PASSWORD=${SHLINK_DB_PASSWORD}
+    volumes:
+      - ${APP_DATA_DIR}/data/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shlink -d shlink"]
+      interval: 10s
+      timeout: 5s
+      retries: 10

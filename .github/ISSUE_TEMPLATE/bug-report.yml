@@ -1,0 +1,42 @@
+name: Bug Report
+description: Report a broken app, admin warning, or ARM64/AMD64 compatibility issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: app-id
+    attributes:
+      label: App Name / ID
+      placeholder: e.g. nextcloud
+    validations:
+      required: true
+  - type: input
+    id: runtipi-version
+    attributes:
+      label: Runtipi Version
+      placeholder: e.g. v4.12.0
+    validations:
+      required: true
+  - type: dropdown
+    id: arch
+    attributes:
+      label: Host Architecture
+      options:
+        - arm64 (Raspberry Pi / ARM)
+        - amd64 (x86_64 PC / VPS)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      placeholder: Describe the issue, warning, or error message.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Container Logs
+      render: shell
+    validations:
+      required: false

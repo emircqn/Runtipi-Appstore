@@ -1,0 +1,17 @@
+x-runtipi:
+  schema_version: 2
+
+services:
+  jellyfin:
+    image: lscr.io/linuxserver/jellyfin:version-12.2ubu2604
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TZ}
+      - JELLYFIN_PublishedServerUrl=${APP_PROTOCOL:-http}://${APP_DOMAIN}/
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+      - ${ROOT_FOLDER_HOST}/media/data:/media/data
+    x-runtipi:
+      is_main: true
+      internal_port: 8096

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "bentopdf",
+  "name": "BentoPDF",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8312,
+  "version": "2.8.12",
+  "tipi_version": 1,
+  "short_desc": "Privacy-first browser-based PDF toolkit (merge, split, compress, convert) with zero server CPU load.",
+  "description": "Self-hosted, client-side WebAssembly PDF toolkit to merge, split, compress, sign, watermark, and convert PDFs directly inside your browser without uploading files to external servers.",
+  "author": "alam00000",
+  "source": "https://github.com/alam00000/bentopdf",
+  "website": "https://bentopdf.com",
+  "categories": ["utilities"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797415200000,
+  "updated_at": 1797415200000,
+  "form_fields": []
+}

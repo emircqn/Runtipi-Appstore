@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "ntfy",
+  "name": "Ntfy",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8318,
+  "version": "v2.38.4",
+  "tipi_version": 1,
+  "short_desc": "Simple HTTP-based pub-sub push notification server with official iOS & Android apps.",
+  "description": "Self-hosted push notification service allowing any script, Home Assistant automation, Uptime Kuma monitor, or Beszel alert to send instant notifications to your phone or desktop via simple HTTP requests.",
+  "author": "Philipp C. Heckel",
+  "source": "https://github.com/binwiederhier/ntfy",
+  "website": "https://ntfy.sh/",
+  "categories": ["utilities"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797415200000,
+  "updated_at": 1797415200000,
+  "form_fields": []
+}

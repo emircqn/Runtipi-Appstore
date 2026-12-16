@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "shlink",
+  "name": "Shlink",
+  "available": true,
+  "exposable": true,
+  "force_expose": true,
+  "dynamic_config": true,
+  "port": 8320,
+  "version": "5.1.9",
+  "tipi_version": 1,
+  "short_desc": "Self-hosted URL shortener with click analytics, QR codes, and auto-generated initial API key.",
+  "description": "Self-hosted URL shortener (Shlink) powered by PostgreSQL 17 with automatic HTTPS domain binding, click tracking, dynamic QR codes, and an auto-generated initial API key.",
+  "author": "Alejandro Celaya",
+  "source": "https://github.com/shlinkio/shlink",
+  "website": "https://shlink.io/",
+  "categories": ["utilities", "network"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797415200000,
+  "updated_at": 1797415200000,
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Initial API Key",
+      "min": 32,
+      "encoding": "hex",
+      "required": false,
+      "env_variable": "SHLINK_INITIAL_API_KEY"
+    },
+    {
+      "type": "random",
+      "label": "Database Password",
+      "min": 32,
+      "required": false,
+      "env_variable": "SHLINK_DB_PASSWORD"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "opengym",
+  "name": "openGym",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8303,
+  "version": "1.4.7",
+  "tipi_version": 1,
+  "short_desc": "Self-hosted gym workout, routine, and body-weight tracker with passkey login and mobile sync.",
+  "description": "Free, open-source self-hosted gym and body-weight tracker with routine planning, animated exercises, muscle fatigue maps, Strong/Hevy/FitNotes import, passkey auth, and Android/WearOS sync — pre-wired for Runtipi HTTPS domains and first-user admin.",
+  "author": "Duarte Santos",
+  "source": "https://github.com/DuarteSantos8/openGym",
+  "website": "https://opengym.ch",
+  "categories": ["utilities"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797440600000,
+  "updated_at": 1797440600000,
+  "form_fields": [
+    {
+      "type": "boolean",
+      "label": "Enable Password Sign-In",
+      "hint": "Allow signing in with profile name + password alongside passkeys (useful on plain HTTP LAN or for recovery).",
+      "default": false,
+      "required": false,
+      "env_variable": "OPENGYM_PASSWORD_LOGIN"
+    },
+    {
+      "type": "boolean",
+      "label": "Invite-Only Signups",
+      "hint": "Keep disabled for your first profile creation (first user automatically becomes admin), then enable to require invite codes.",
+      "default": false,
+      "required": false,
+      "env_variable": "OPENGYM_INVITE_ONLY"
+    }
+  ]
+}

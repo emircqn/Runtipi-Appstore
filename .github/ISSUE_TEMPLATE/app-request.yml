@@ -1,0 +1,33 @@
+name: App Request
+description: Request a new self-hosted app for this Runtipi App Store
+title: "[App Request]: "
+labels: ["app-request"]
+body:
+  - type: input
+    id: app-name
+    attributes:
+      label: Application Name
+      placeholder: e.g. Glance
+    validations:
+      required: true
+  - type: input
+    id: repo-url
+    attributes:
+      label: Official GitHub / Project URL
+      placeholder: https://github.com/org/project
+    validations:
+      required: true
+  - type: input
+    id: docker-image
+    attributes:
+      label: Official Docker Image (must support amd64 and ideally arm64)
+      placeholder: ghcr.io/org/project:1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Why should this app be added & any pre-tuning ideas?
+      placeholder: Describe what makes this app useful or any common setup headaches we should pre-configure.
+    validations:
+      required: false

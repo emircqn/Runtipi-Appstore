@@ -1,0 +1,31 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "adguard-home",
+  "name": "AdGuard Home",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8307,
+  "version": "v1.0.2",
+  "tipi_version": 1,
+  "short_desc": "Network-wide ad & tracker blocker with local DNS rewrites for your homelab.",
+  "description": "Free and open-source network-wide advertising and tracking blocking DNS server with built-in local DNS rewrite support for Runtipi domains.",
+  "author": "AdGuard Team",
+  "source": "https://github.com/AdguardTeam/AdGuardHome",
+  "website": "https://adguard.com/en/adguard-home/overview.html",
+  "categories": ["network", "security"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797415200000,
+  "updated_at": 1797415200000,
+  "form_fields": [
+    {
+      "type": "ip",
+      "label": "Network Interface (Optional)",
+      "hint": "Bind DNS ports (53/853) to a specific host IP if port 53 conflicts on 0.0.0.0. Leave blank for 0.0.0.0.",
+      "placeholder": "0.0.0.0",
+      "required": false,
+      "env_variable": "NETWORK_INTERFACE"
+    }
+  ]
+}

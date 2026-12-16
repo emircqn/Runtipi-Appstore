@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Runtipi Official Documentation
+    url: https://runtipi.io/docs/introduction
+    about: Learn how custom App Stores work in Runtipi

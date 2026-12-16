@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "kan",
+  "name": "Kan",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8319,
+  "version": "0.9.0",
+  "tipi_version": 1,
+  "short_desc": "Modern, sleek open-source Trello alternative for Kanban boards and project tracking.",
+  "description": "Open-source project management and Kanban board platform (kan.bn) featuring drag-and-drop cards, workspaces, labels, comments, and automated PostgreSQL migrations.",
+  "author": "Henry Ball",
+  "source": "https://github.com/kanbn/kan",
+  "website": "https://kan.bn",
+  "categories": ["utilities"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797415200000,
+  "updated_at": 1797415200000,
+  "form_fields": [
+    {
+      "type": "boolean",
+      "label": "Disable Public Signups",
+      "hint": "Keep false on first install to register your admin account, then enable to block new public signups.",
+      "default": false,
+      "required": false,
+      "env_variable": "KAN_DISABLE_SIGN_UP"
+    },
+    {
+      "type": "random",
+      "label": "Better Auth Secret",
+      "min": 64,
+      "encoding": "hex",
+      "required": false,
+      "env_variable": "KAN_BETTER_AUTH_SECRET"
+    },
+    {
+      "type": "random",
+      "label": "Database Password",
+      "min": 32,
+      "required": false,
+      "env_variable": "KAN_DB_PASSWORD"
+    }
+  ]
+}

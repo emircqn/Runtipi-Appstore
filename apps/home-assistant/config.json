@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "home-assistant",
+  "name": "Home Assistant",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8301,
+  "version": "2026.12.2",
+  "tipi_version": 1,
+  "short_desc": "Open-source home automation with HACS pre-installed and reverse proxy ready.",
+  "description": "Open-source home automation that puts local control and privacy first, pre-configured with HACS and Runtipi reverse proxy trust.",
+  "author": "Home Assistant",
+  "source": "https://github.com/home-assistant/core",
+  "website": "https://www.home-assistant.io/",
+  "categories": ["automation"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797415200000,
+  "updated_at": 1797415200000,
+  "form_fields": []
+}

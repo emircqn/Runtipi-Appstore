@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "karakeep",
+  "name": "Karakeep",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8313,
+  "version": "0.36.0",
+  "tipi_version": 1,
+  "short_desc": "Bookmark-everything app for links, articles, images, and PDFs with AI tagging and iOS/Android apps.",
+  "description": "Self-hosted bookmark-everything and read-it-later platform (formerly Hoarder) featuring full-page archiving, Meilisearch full-text search, optional AI auto-tagging, and official iOS/Android mobile apps.",
+  "author": "Mohamed Bassem",
+  "source": "https://github.com/karakeep-app/karakeep",
+  "website": "https://karakeep.com",
+  "categories": ["utilities", "ai"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797415200000,
+  "updated_at": 1797415200000,
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Auth Secret",
+      "min": 32,
+      "encoding": "base64",
+      "required": false,
+      "env_variable": "KARAKEEP_NEXTAUTH_SECRET"
+    },
+    {
+      "type": "random",
+      "label": "Meilisearch Master Key",
+      "min": 32,
+      "encoding": "hex",
+      "required": false,
+      "env_variable": "KARAKEEP_MEILI_MASTER_KEY"
+    },
+    {
+      "type": "password",
+      "label": "OpenAI API Key (Optional)",
+      "hint": "Optional API key for automatic AI tagging and summarization. Leave blank if using Ollama or no AI.",
+      "required": false,
+      "env_variable": "KARAKEEP_OPENAI_API_KEY"
+    },
+    {
+      "type": "url",
+      "label": "Ollama Base URL (Optional)",
+      "hint": "Optional local Ollama URL (e.g. http://192.168.1.10:11434) for local AI tagging.",
+      "required": false,
+      "env_variable": "KARAKEEP_OLLAMA_BASE_URL"
+    }
+  ]
+}

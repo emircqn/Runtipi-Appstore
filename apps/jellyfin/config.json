@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "jellyfin",
+  "name": "Jellyfin",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8308,
+  "version": "version-12.2ubu2604",
+  "tipi_version": 1,
+  "short_desc": "Free and open-source media server for movies, TV shows, and music.",
+  "description": "The volunteer-built media solution that puts you in control of your media, pre-mounted with Runtipi's shared media directory.",
+  "author": "Jellyfin Contributors",
+  "source": "https://github.com/jellyfin/jellyfin",
+  "website": "https://jellyfin.org/",
+  "categories": ["media"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797415200000,
+  "updated_at": 1797415200000,
+  "form_fields": []
+}

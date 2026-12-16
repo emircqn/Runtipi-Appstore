@@ -1,0 +1,37 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "immich",
+  "name": "Immich",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8304,
+  "version": "v3.4.2",
+  "tipi_version": 1,
+  "short_desc": "High-performance self-hosted photo and video management solution.",
+  "description": "High-performance self-hosted photo and video backup solution directly from your mobile phone with machine learning search and VectorChord PostgreSQL.",
+  "author": "Immich Team",
+  "source": "https://github.com/immich-app/immich",
+  "website": "https://immich.app/",
+  "categories": ["photography", "data"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797415200000,
+  "updated_at": 1797415200000,
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "Database Password",
+      "min": 32,
+      "required": false,
+      "env_variable": "IMMICH_DB_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "JWT Secret",
+      "min": 32,
+      "required": false,
+      "env_variable": "IMMICH_JWT_SECRET"
+    }
+  ]
+}

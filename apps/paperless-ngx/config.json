@@ -1,0 +1,80 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "paperless-ngx",
+  "name": "Paperless-ngx",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "port": 8315,
+  "version": "3.6.0",
+  "tipi_version": 1,
+  "short_desc": "Document management vault with automatic multi-language OCR, full-text search, and mobile apps.",
+  "description": "Community-supported open-source document management system that transforms physical documents into a searchable online archive with OCR, Postgres 17, Redis 7, and optional Office parsing via Tika & Gotenberg.",
+  "author": "Paperless-ngx Team",
+  "source": "https://github.com/paperless-ngx/paperless-ngx",
+  "website": "https://docs.paperless-ngx.com/",
+  "categories": ["utilities", "data"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797415200000,
+  "updated_at": 1797415200000,
+  "form_fields": [
+    {
+      "type": "text",
+      "label": "Admin Username",
+      "min": 3,
+      "max": 32,
+      "required": true,
+      "env_variable": "PAPERLESS_ADMIN_USERNAME"
+    },
+    {
+      "type": "password",
+      "label": "Admin Password",
+      "min": 8,
+      "max": 64,
+      "required": true,
+      "env_variable": "PAPERLESS_ADMIN_PASSWORD"
+    },
+    {
+      "type": "text",
+      "label": "OCR Language(s)",
+      "hint": "Tesseract language codes separated by + (e.g. eng, eng+tur, eng+deu, eng+fra).",
+      "placeholder": "eng",
+      "default": "eng",
+      "required": false,
+      "env_variable": "PAPERLESS_OCR_LANGUAGE"
+    },
+    {
+      "type": "text",
+      "label": "Additional Tesseract Language Packs (Optional)",
+      "hint": "Space-separated extra language packs to auto-install on startup (e.g. tur deu fra).",
+      "placeholder": "tur",
+      "default": "",
+      "required": false,
+      "env_variable": "PAPERLESS_OCR_LANGUAGES"
+    },
+    {
+      "type": "boolean",
+      "label": "Enable Office Document Parsing (Tika & Gotenberg)",
+      "hint": "Allows importing .docx, .xlsx, .pptx, and .odt files.",
+      "default": false,
+      "required": false,
+      "env_variable": "PAPERLESS_TIKA_ENABLED"
+    },
+    {
+      "type": "random",
+      "label": "App Secret Key",
+      "min": 64,
+      "encoding": "hex",
+      "required": false,
+      "env_variable": "PAPERLESS_SECRET_KEY"
+    },
+    {
+      "type": "random",
+      "label": "Database Password",
+      "min": 32,
+      "required": false,
+      "env_variable": "PAPERLESS_DB_PASSWORD"
+    }
+  ]
+}

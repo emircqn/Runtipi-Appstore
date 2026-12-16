@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.runtipi.io/v2/app-info.json",
+  "id": "filebrowser-quantum",
+  "name": "FileBrowser Quantum",
+  "available": true,
+  "exposable": true,
+  "dynamic_config": true,
+  "force_pull": true,
+  "port": 8306,
+  "version": "2.1-stable",
+  "tipi_version": 1,
+  "short_desc": "Fast, modern self-hosted web file manager with instant search and Runtipi directories pre-mounted.",
+  "description": "Actively maintained next-generation File Browser with real-time SQLite search, rich media thumbnails, WebDAV, OIDC/2FA, and pre-mounted Runtipi media, app-data, and user-config folders.",
+  "author": "gtsteffaniak",
+  "source": "https://github.com/gtsteffaniak/filebrowser",
+  "website": "https://filebrowserquantum.com",
+  "categories": ["utilities"],
+  "supported_architectures": ["arm64", "amd64"],
+  "min_tipi_version": "4.7.0",
+  "created_at": 1797415200000,
+  "updated_at": 1797415200000,
+  "form_fields": []
+}
