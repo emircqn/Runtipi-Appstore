@@ -10,6 +10,7 @@
   <img src="https://img.shields.io/badge/Compose-Native%20x--runtipi-f59e0b?style=for-the-badge&logo=yaml&logoColor=white" alt="Native x-runtipi Compose" />
   <img src="https://img.shields.io/badge/Arch-ARM64%20%7C%20AMD64-c51a4a?style=for-the-badge&logo=raspberrypi&logoColor=white" alt="ARM64 and AMD64" />
   <img src="https://img.shields.io/badge/Apps-20%20Curated-22c55e?style=for-the-badge" alt="20 Curated Apps" />
+  <a href="https://github.com/emircqn/Runtipi-Appstore/actions/workflows/auto-update.yml"><img src="https://img.shields.io/badge/Updates-Hourly%20Auto-3b82f6?style=for-the-badge&logo=githubactions&logoColor=white" alt="Hourly Automated Updates" /></a>
 </p>
 
 <p>
@@ -51,6 +52,7 @@ This store is built around one simple goal: **clean, lightweight, ready-to-use h
 | **Essential add-ons**  | SSH in and run bootstrap scripts manually (e.g. HACS)      | **Batteries included** where it matters                      |
 | **Hardware scaling**   | One-size-fits-all memory limits or `amd64`-only images     | **ARM64 (Raspberry Pi) & AMD64** with configurable limits    |
 | **Modern stack**       | Abandoned clients, legacy DBs, hardcoded passwords         | **Up-to-date images, Postgres 17 / Redis 7, random secrets** |
+| **App updates**        | Stale tags waiting weeks for manual bumps                  | **Hourly multi-arch (`arm64` + `amd64`) auto-updates**       |
 | **Compose format**     | Legacy JSON + Traefik boilerplate                          | **100% Native `x-runtipi` YAML (`v4.7+`)**                   |
 
 ---
@@ -116,6 +118,7 @@ sudo ./runtipi-cli appstore update
 Runtipi rightly reminds everyone: _"Make sure you trust the appstores you add!"_ Here is our commitment to every homelabber using this store:
 
 - **Official Upstream Images Only:** Every service uses verified upstream images with explicitly pinned versions wherever available, with no mystery third-party forks.
+- **Hourly Multi-Arch Auto-Updates:** A scheduled GitHub Actions workflow checks Docker Hub, GHCR, and LSCR every hour, verifies both `arm64` and `amd64` manifests, runs full schema and lint checks, and publishes updates automatically while keeping paired services in sync.
 - **Automated Validation on Every Change:** Every app is checked against `@runtipi/common` schemas (`appInfoSchema` and `dynamicComposeSchemaYaml`), unique port rules, and metadata integrity in CI.
 - **Safe Database Upgrades:** Core database and cache containers (PostgreSQL, Redis, Meilisearch) are version-locked in `apps-policy.json` so automated updates never corrupt your data.
 - **Transparent Deprecation Window:** Deprecated apps remain available for **at least 30 days** with clear notice before removal, and app IDs are never silently reused.
