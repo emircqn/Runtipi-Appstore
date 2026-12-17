@@ -3,7 +3,7 @@ x-runtipi:
 
 services:
   paperless-ngx:
-    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.0
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.2
     depends_on:
       paperless-db:
         condition: service_healthy

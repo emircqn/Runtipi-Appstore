@@ -3,7 +3,7 @@ x-runtipi:
 
 services:
   shlink:
-    image: shlinkio/shlink:5.1.9
+    image: shlinkio/shlink:5.2.0
     depends_on:
       shlink-db:
         condition: service_healthy
