@@ -6,7 +6,7 @@
 
 ## Included in This Package
 
-- **Arcane v3 Image:** Uses the official multi-arch `ghcr.io/getarcaneapp/manager` image with `cgroup: host` enabled.
+- **Official Multi-Arch Image:** Uses the official `ghcr.io/getarcaneapp/manager` image with `cgroup: host` enabled.
 - **Auto-Generated Secrets:** Creates `ARCANE_ENCRYPTION_KEY` and wires `ARCANE_APP_URL` automatically on install.
 - **Full Host Visibility:** Mounts the Docker socket for real-time container control and resource tracking.
 

@@ -9,7 +9,7 @@
   "version": "35.0.4",
   "tipi_version": 1,
   "short_desc": "Self-hosted cloud storage, pre-tuned and ready.",
-  "description": "Official Nextcloud stack pre-tuned with OPcache, PostgreSQL 17, Redis 7.4, Cron, HSTS, and CalDAV/CardDAV redirects for clean admin checks.",
+  "description": "Official Nextcloud stack pre-tuned with OPcache, PostgreSQL, Redis, Cron, HSTS, and CalDAV/CardDAV redirects for clean admin checks.",
   "author": "Nextcloud GmbH",
   "source": "https://github.com/nextcloud/server",
   "website": "https://nextcloud.com",

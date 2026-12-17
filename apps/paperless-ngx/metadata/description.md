@@ -7,6 +7,6 @@
 ## Included in This Package
 
 - **Multi-Language OCR:** Set `OCR Language(s)` (such as `eng`, `eng+tur`, or `eng+deu`) and extra Tesseract language packs directly in the Runtipi install form.
-- **Randomized Secrets:** Auto-generates a 64-character `PAPERLESS_SECRET_KEY` and a random PostgreSQL 17 password.
+- **Randomized Secrets:** Auto-generates a 64-character `PAPERLESS_SECRET_KEY` and a random PostgreSQL password.
 - **Proxy & CSRF Configured:** Trusts your public domain, local `.tipi.lan` domain, and LAN address automatically.
 - **Optional Office Parsing:** Includes Gotenberg and Apache Tika ready to toggle on for `.docx`, `.xlsx`, and `.odt` files.

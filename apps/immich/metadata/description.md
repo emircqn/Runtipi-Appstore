@@ -6,6 +6,6 @@
 
 ## Included in This Package
 
-- **Complete Native Stack:** Runs official `immich-server`, `immich-machine-learning`, `redis:7.4-alpine`, and VectorChord PostgreSQL with healthchecks and random secrets.
+- **Complete Native Stack:** Runs official `immich-server`, `immich-machine-learning`, Redis, and VectorChord PostgreSQL with healthchecks and random secrets.
 - **Shared Media Storage:** Saves photos and videos under `${ROOT_FOLDER_HOST}/media/data/images/immich` for easy browsing and backups.
 - **Mobile Auto-Switch:** Official iOS and Android apps support background uploads and automatic switching between local Wi-Fi and remote URLs.

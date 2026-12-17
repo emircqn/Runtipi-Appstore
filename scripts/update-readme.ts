@@ -46,6 +46,14 @@ const tableBlock = [
 ].join("\n");
 
 let readme = fs.readFileSync(README_PATH, "utf8");
+readme = readme.replace(
+  /img\.shields\.io\/badge\/Apps-\d+%20Curated-22c55e\?style=for-the-badge" alt="\d+ Curated Apps"/,
+  `img.shields.io/badge/Apps-${apps.length}%20Curated-22c55e?style=for-the-badge" alt="${apps.length} Curated Apps"`,
+);
+readme = readme.replace(
+  /All \d+ apps will immediately appear in your \*\*App Store\*\*\./,
+  `All ${apps.length} apps will immediately appear in your **App Store**.`,
+);
 readme = readme.replace(/<!-- APPS_COUNT_START -->[\s\S]*?<!-- APPS_COUNT_END -->/, countBlock);
 readme = readme.replace(/<!-- APPS_LIST_START -->[\s\S]*?<!-- APPS_LIST_END -->/, tableBlock);
 

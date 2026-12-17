@@ -46,14 +46,14 @@ Many default Docker templates drop you into a fresh install full of red admin wa
 
 This store is built around one simple goal: **clean, lightweight, ready-to-use homelab apps tested on real hardware, from Raspberry Pi (`arm64`) to full `amd64` servers.**
 
-| Feature                | Typical Templates                                          | This App Store                                               |
-| :--------------------- | :--------------------------------------------------------- | :----------------------------------------------------------- |
-| **Post-install fixes** | Manual `trusted_proxies`, OPcache, cron, HSTS & DAV tweaks | **Pre-configured out of the box**                            |
-| **Essential add-ons**  | SSH in and run bootstrap scripts manually (e.g. HACS)      | **Batteries included** where it matters                      |
-| **Hardware scaling**   | One-size-fits-all memory limits or `amd64`-only images     | **ARM64 (Raspberry Pi) & AMD64** with configurable limits    |
-| **Modern stack**       | Abandoned clients, legacy DBs, hardcoded passwords         | **Up-to-date images, Postgres 17 / Redis 7, random secrets** |
-| **App updates**        | Stale tags waiting weeks for manual bumps                  | **Hourly multi-arch (`arm64` + `amd64`) auto-updates**       |
-| **Compose format**     | Legacy JSON + Traefik boilerplate                          | **100% Native `x-runtipi` YAML (`v4.7+`)**                   |
+| Feature                | Typical Templates                                          | This App Store                                            |
+| :--------------------- | :--------------------------------------------------------- | :-------------------------------------------------------- |
+| **Post-install fixes** | Manual `trusted_proxies`, OPcache, cron, HSTS & DAV tweaks | **Pre-configured out of the box**                         |
+| **Essential add-ons**  | SSH in and run bootstrap scripts manually (e.g. HACS)      | **Batteries included** where it matters                   |
+| **Hardware scaling**   | One-size-fits-all memory limits or `amd64`-only images     | **ARM64 (Raspberry Pi) & AMD64** with configurable limits |
+| **Modern stack**       | Abandoned clients, legacy DBs, hardcoded passwords         | **Up-to-date images, PostgreSQL / Redis, random secrets** |
+| **App updates**        | Stale tags waiting weeks for manual bumps                  | **Hourly multi-arch (`arm64` + `amd64`) auto-updates**    |
+| **Compose format**     | Legacy JSON + Traefik boilerplate                          | **100% Native `x-runtipi` YAML (`v4.7+`)**                |
 
 ---
 
@@ -107,7 +107,7 @@ sudo ./runtipi-cli appstore update
 |              <img src="apps/shlink/metadata/logo.jpg" alt="Shlink" width="48" height="48" />              | [**Shlink**](https://shlink.io/)                                      |        `5.2.0`        | `utilities` `network`     | `arm64` `amd64` | Self-hosted URL shortener with analytics and QR.      |
 |           <img src="apps/syncthing/metadata/logo.jpg" alt="Syncthing" width="48" height="48" />           | [**Syncthing**](https://syncthing.net)                                |        `2.2.0`        | `data` `utilities`        | `arm64` `amd64` | Encrypted peer-to-peer file sync across devices.      |
 |              <img src="apps/termix/metadata/logo.jpg" alt="Termix" width="48" height="48" />              | [**Termix**](https://termix.site)                                     |       `26.12.1`       | `development` `utilities` | `arm64` `amd64` | Web SSH terminal, SFTP manager, and Docker UI.        |
-|         <img src="apps/uptime-kuma/metadata/logo.jpg" alt="Uptime Kuma" width="48" height="48" />         | [**Uptime Kuma**](https://uptime.kuma.pet/)                           |          `2`          | `utilities` `network`     | `arm64` `amd64` | Self-hosted uptime monitoring and status pages.       |
+|         <img src="apps/uptime-kuma/metadata/logo.jpg" alt="Uptime Kuma" width="48" height="48" />         | [**Uptime Kuma**](https://uptime.kuma.pet/)                           |       `2.5.13`        | `utilities` `network`     | `arm64` `amd64` | Self-hosted uptime monitoring and status pages.       |
 |         <img src="apps/vaultwarden/metadata/logo.jpg" alt="Vaultwarden" width="48" height="48" />         | [**Vaultwarden**](https://github.com/dani-garcia/vaultwarden)         |       `1.37.5`        | `security` `utilities`    | `arm64` `amd64` | Lightweight Bitwarden-compatible password vault.      |
 <!-- APPS_LIST_END -->
 

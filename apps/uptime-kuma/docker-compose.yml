@@ -3,7 +3,7 @@ x-runtipi:
 
 services:
   uptime-kuma:
-    image: louislam/uptime-kuma:2
+    image: louislam/uptime-kuma:2.5.13
     environment:
       - TZ=${TZ}
     volumes:

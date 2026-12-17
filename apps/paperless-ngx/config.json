@@ -9,7 +9,7 @@
   "version": "3.6.2",
   "tipi_version": 2,
   "short_desc": "Document vault with automatic OCR and search.",
-  "description": "Open-source document management system that turns receipts, invoices, and PDFs into a searchable archive with OCR, Postgres 17, Redis 7, and Tika.",
+  "description": "Open-source document management system that turns receipts, invoices, and PDFs into a searchable archive with OCR, PostgreSQL, Redis, and Tika.",
   "author": "Paperless-ngx Team",
   "source": "https://github.com/paperless-ngx/paperless-ngx",
   "website": "https://docs.paperless-ngx.com/",

@@ -7,7 +7,7 @@
 ## Included in This Package
 
 - **Auto-Generated API Key:** Creates `SHLINK_INITIAL_API_KEY` automatically on install so you can start managing links without CLI commands.
-- **PostgreSQL 17 Backend:** Persistent storage with healthchecks and randomized database credentials.
+- **PostgreSQL Backend:** Persistent storage with healthchecks and randomized database credentials.
 
 ## Quick Setup
 

@@ -6,6 +6,6 @@
 
 ## Included in This Package
 
-- **Automated Migrations:** Runs the official `kan-migrate` init container before startup against a healthy PostgreSQL 15 database.
+- **Automated Migrations:** Runs the official `kan-migrate` init container before startup against a healthy PostgreSQL database.
 - **Email & Password Login Ready:** Pre-configured with `NEXT_PUBLIC_ALLOW_CREDENTIALS=true` and an auto-generated `BETTER_AUTH_SECRET`.
 - **Signup Control:** Includes a **Disable Public Signups** toggle in Runtipi settings to lock registration after creating your account.

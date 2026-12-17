@@ -34,21 +34,24 @@ jobs:
       - name: Refresh README, format, and validate
         id: check
         run: |
-          if [ -z "$(git status --porcelain -- apps/)" ]; then
+          bun run update-readme
+          bunx biome format --write apps/ README.md
+
+          if [ -z "$(git status --porcelain -- apps/ README.md)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "All apps are already up to date."
+            echo "All apps and README are already up to date."
             exit 0
           fi
 
-          bun run update-readme
-          bunx biome format --write apps/ README.md
           bun run test
           bun run lint:ci
 
           MSG=$(bun -e '
             const fs = require("node:fs");
             const r = JSON.parse(fs.readFileSync("/tmp/update-report.json", "utf8"));
-            if (r.updated.length === 1) {
+            if (!r.updated?.length) {
+              console.log("docs: sync README app catalog");
+            } else if (r.updated.length === 1) {
               const u = r.updated[0];
               console.log(`chore(${u.appId}): update to ${u.newVersion}`);
             } else {

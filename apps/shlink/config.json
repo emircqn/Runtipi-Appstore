@@ -10,7 +10,7 @@
   "version": "5.2.0",
   "tipi_version": 2,
   "short_desc": "Self-hosted URL shortener with analytics and QR.",
-  "description": "Fast self-hosted URL shortener backed by PostgreSQL 17 with custom branded links, click analytics, dynamic QR codes, and auto-generated API key.",
+  "description": "Fast self-hosted URL shortener backed by PostgreSQL with custom branded links, click analytics, dynamic QR codes, and auto-generated API key.",
   "author": "Alejandro Celaya",
   "source": "https://github.com/shlinkio/shlink",
   "website": "https://shlink.io/",
