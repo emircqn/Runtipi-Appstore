@@ -1,15 +1,18 @@
 # FileBrowser Quantum
 
-**FileBrowser Quantum** is the actively maintained, high-performance successor to classic File Browser — written in Go with real-time indexing, modern UI, rich media previews, WebDAV, and 2FA/OIDC support.
+**FileBrowser Quantum** is a fast, actively maintained web file manager written in Go. Browse, edit, upload, and search server files with rich media previews, WebDAV, and 2FA/OIDC support.
 
-## Pre-Mounted Runtipi Directories
+![FileBrowser Quantum preview](https://filebrowserquantum.com/images/generated/listing/view-mode-normal-dark.jpg)
 
-Out of the box, FileBrowser Quantum exposes your core Runtipi folders under `/runtipi`:
+## Included in This Package
 
-- `/runtipi/media` — Shared media library (Jellyfin, Immich, Syncthing)
-- `/runtipi/app-data` — Persistent application data folders
-- `/runtipi/user-config` — Custom per-app Compose and environment overrides
+- **Pre-Mounted Runtipi Folders:** Access your core directories immediately under `/runtipi`:
+  - `/runtipi/media` for shared media (Jellyfin, Immich, Syncthing)
+  - `/runtipi/app-data` for persistent application data
+  - `/runtipi/user-config` for custom app Compose and environment overrides
+- **Instant Indexing:** Real-time SQLite index keeps search fast even across large media libraries.
 
-## First Login
+## Quick Setup
 
-On initial startup, check the container logs (or default credentials `admin` / `admin` depending on release) and immediately set a strong password.
+1. Check the container logs on first boot (or try default credentials `admin` / `admin`).
+2. Sign in and set a strong admin password right away.

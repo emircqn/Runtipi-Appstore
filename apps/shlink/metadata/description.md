@@ -1,9 +1,15 @@
 # Shlink
 
-**Shlink** is a fast, self-hosted URL shortener that lets you create custom branded short links (`https://go.example.com/abc`), generate dynamic QR codes, and view privacy-friendly visit analytics.
+**Shlink** is a fast, self-hosted URL shortener for creating custom branded links (`https://go.example.com/abc`), generating dynamic QR codes, and tracking privacy-friendly visit analytics.
 
-## What Is Pre-Tuned in This Package?
+![Shlink preview](https://raw.githubusercontent.com/shlinkio/shlink-web-client/main/shlink-web-client.gif)
 
-- **Initial API Key Auto-Generated:** Automatically creates `SHLINK_INITIAL_API_KEY` on first install (viewable in your app's `app.env` via Runtipi Dashboard → Files) — no CLI commands needed to start managing links!
-- **PostgreSQL 17 + Healthcheck:** Clean persistent storage with randomized database credentials.
-- **Easy Web Management:** Connect your Shlink server URL (`https://go.example.com`) and your `SHLINK_INITIAL_API_KEY` inside the official [Shlink Web Client](https://app.shlink.io) (runs purely in your browser).
+## Included in This Package
+
+- **Auto-Generated API Key:** Creates `SHLINK_INITIAL_API_KEY` automatically on install so you can start managing links without CLI commands.
+- **PostgreSQL 17 Backend:** Persistent storage with healthchecks and randomized database credentials.
+
+## Quick Setup
+
+1. Find your generated `SHLINK_INITIAL_API_KEY` in `app.env` (via **Runtipi Dashboard → Files**).
+2. Open the browser-based [Shlink Web Client](https://app.shlink.io), add your Shlink server URL, and paste your API key.

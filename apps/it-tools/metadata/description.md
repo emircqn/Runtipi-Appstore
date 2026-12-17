@@ -1,8 +1,10 @@
 # IT-Tools
 
-**IT-Tools** bundles over 100 everyday utilities for developers and homelabbers — token generators, hash/Bcrypt tools, JWT/Base64/JSON/YAML formatters, IPv4 subnet calculators, cron parsers, QR code generators, and more.
+**IT-Tools** bundles over 100 handy utilities for developers and homelabbers, including token generators, hash and Bcrypt tools, JWT/Base64/JSON/YAML formatters, subnet calculators, cron parsers, and QR generators.
 
-## Highlights
+![IT-Tools preview](https://it-tools.tech/banner.png?v=2)
 
-- **100% Client-Side & Stateless:** Runs directly in your browser with virtually zero server RAM/CPU usage — ideal for Raspberry Pi.
-- **No External Tracking:** Never paste secrets, keys, or JSON payloads into ad-filled public websites again.
+## Included in This Package
+
+- **100% Client-Side:** Everything runs locally in your browser with almost zero CPU or RAM usage on your server.
+- **Private by Design:** Format JSON, inspect JWTs, and generate keys without pasting sensitive data into public websites.

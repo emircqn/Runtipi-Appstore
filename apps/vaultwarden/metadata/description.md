@@ -1,9 +1,11 @@
 # Vaultwarden
 
-**Vaultwarden** is an ultra-lightweight (~25 MB RAM) Bitwarden-compatible password manager written in Rust. Use the official Bitwarden iOS, Android, desktop, and browser extension clients pointed directly at your own server.
+**Vaultwarden** is an ultra-lightweight (~25 MB RAM) Bitwarden-compatible password manager written in Rust. Point official Bitwarden iOS, Android, desktop, and browser extension clients directly to your own server.
 
-## What Is Pre-Tuned in This Package?
+![Vaultwarden preview](https://bitwarden.com/assets/2xTpSA11EOCzx8VIuVffcF/0fa785431000dece4cb16f84139fca3f/2026-10-12_15-45-22.png)
 
-- **Automatic `DOMAIN` Wiring:** Sets `DOMAIN` automatically from your Runtipi address so WebAuthn passkeys, email invites, and attachments work reliably.
-- **Easy Signup Lock:** Create your account on first launch, then toggle **Allow New User Signups** off right inside Runtipi's app settings.
-- **HTTPS Required by Browsers:** Like all WebCrypto password vaults, expose Vaultwarden over HTTPS (public domain or local `*.tipi.lan` CA) so browser login works smoothly.
+## Included in This Package
+
+- **Automatic Domain Wiring:** Sets `DOMAIN` from your Runtipi address so passkeys, attachments, and sync work reliably.
+- **Built-In Signup Lock:** Toggle **Allow New User Signups** off in Runtipi settings right after creating your account.
+- **HTTPS Ready:** Expose over HTTPS (public domain or local `*.tipi.lan`) as required by browser WebCrypto APIs.

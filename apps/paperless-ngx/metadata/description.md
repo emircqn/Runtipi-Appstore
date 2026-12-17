@@ -1,10 +1,12 @@
 # Paperless-ngx
 
-**Paperless-ngx** transforms receipts, invoices, contracts, and PDFs into a fast, searchable digital archive with automatic OCR, tagging, and mobile scanning support (via Paperless Mobile on iOS & Android).
+**Paperless-ngx** turns paper receipts, invoices, contracts, and PDFs into a fast, searchable digital archive with automatic OCR, smart tagging, and mobile scanning apps.
 
-## What Is Pre-Tuned in This Package?
+![Paperless-ngx preview](https://raw.githubusercontent.com/paperless-ngx/paperless-ngx/main/docs/assets/screenshots/documents-smallcards.png)
 
-- **Multi-Language OCR Ready:** Configure `OCR Language(s)` (e.g. `eng`, `eng+tur`, `eng+deu`) and extra Tesseract language packs directly from the Runtipi install form.
-- **Secure Randomized Credentials:** Auto-generates a 64-char `PAPERLESS_SECRET_KEY` and a random PostgreSQL 17 password (no hardcoded defaults).
-- **CSRF & Proxy Configured:** Automatically trusts your public domain, local `.tipi.lan` domain, and LAN IP:port.
-- **Optional Office Document Parsing:** Ships with Gotenberg & Apache Tika ready to toggle on whenever you want `.docx`/`.xlsx`/`.odt` support.
+## Included in This Package
+
+- **Multi-Language OCR:** Set `OCR Language(s)` (such as `eng`, `eng+tur`, or `eng+deu`) and extra Tesseract language packs directly in the Runtipi install form.
+- **Randomized Secrets:** Auto-generates a 64-character `PAPERLESS_SECRET_KEY` and a random PostgreSQL 17 password.
+- **Proxy & CSRF Configured:** Trusts your public domain, local `.tipi.lan` domain, and LAN address automatically.
+- **Optional Office Parsing:** Includes Gotenberg and Apache Tika ready to toggle on for `.docx`, `.xlsx`, and `.odt` files.

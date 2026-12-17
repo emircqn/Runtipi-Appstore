@@ -1,16 +1,17 @@
-# Home Assistant (HACS Pre-Installed)
+# Home Assistant
 
-**Home Assistant** is an open-source home automation platform that puts local control and privacy first.
+**Home Assistant** is an open-source smart home platform focused on local control and privacy. Connect thousands of smart devices, build custom dashboards, and automate your home without relying on the cloud.
 
-## What Is Pre-Tuned in This Package?
+![Home Assistant preview](https://www.home-assistant.io/images/frontpage/hero_screenshot.png)
 
-- **HACS Ready Out of the Box:** On first install, a lightweight init container automatically downloads and installs the latest official [HACS](https://hacs.xyz) release into `/config/custom_components/hacs`. No SSH or manual scripts required.
-- **Zero `400: Bad Request` Proxy Errors:** `configuration.yaml` comes pre-seeded with `use_x_forwarded_for: true` and trusted Docker/Runtipi subnets (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `127.0.0.1`, `::1`).
-- **D-Bus Mounted:** `/run/dbus` is mounted read-only for Bluetooth and host integration compatibility.
-- **ARM64 & AMD64 Ready:** Works smoothly on Raspberry Pi 4/5 and x86_64 servers.
+## Included in This Package
 
-## Activating HACS After First Boot
+- **HACS Pre-Installed:** An init container automatically installs the latest official [HACS](https://hacs.xyz) release into `/config/custom_components/hacs` on first boot.
+- **Reverse Proxy Ready:** Pre-seeded `configuration.yaml` trusts Runtipi and Docker subnets (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `127.0.0.1`, `::1`) so you avoid `400 Bad Request` errors.
+- **Host D-Bus Mounted:** Mounts `/run/dbus` read-only for Bluetooth and host integration support.
 
-1. Finish the Home Assistant onboarding wizard.
+## Quick Setup (Activating HACS)
+
+1. Complete the Home Assistant onboarding wizard.
 2. Go to **Settings → Devices & Services → Add Integration**.
-3. Search for **HACS**, accept the acknowledgments, and authenticate with your GitHub account.
+3. Search for **HACS**, accept the prompts, and link your GitHub account.

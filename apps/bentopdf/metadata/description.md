@@ -1,9 +1,11 @@
 # BentoPDF
 
-**BentoPDF** is a privacy-first, open-source PDF toolkit running **100% inside your browser via WebAssembly**. Merge, split, rotate, compress, watermark, sign, and convert PDFs without ever uploading sensitive files anywhere.
+**BentoPDF** is an open-source PDF toolkit that runs entirely inside your browser using WebAssembly. Merge, split, rotate, compress, sign, watermark, and convert PDFs without uploading documents to external servers.
 
-## Highlights
+![BentoPDF preview](https://www.bentopdf.com/images/og-tools.png)
 
-- **Clean Self-Hosted Build (`bentopdf-simple`):** Strips marketing pages and drops you straight into the PDF tools.
-- **Zero Server Load:** All processing runs on your client browser — uses virtually zero CPU or RAM on a Raspberry Pi.
-- **IPv4-Safe Nginx:** Pre-configured with `DISABLE_IPV6=true` to avoid IPv6 bind issues on IPv4-only Docker hosts.
+## Included in This Package
+
+- **Streamlined Self-Hosted Build:** Uses `bentopdf-simple` to open straight into the tools with no marketing pages.
+- **Zero Server CPU Load:** All PDF processing happens in your browser, keeping Raspberry Pi CPU and RAM usage near zero.
+- **IPv4-Safe Configuration:** Pre-configured with `DISABLE_IPV6=true` for smooth startup on IPv4-only Docker hosts.

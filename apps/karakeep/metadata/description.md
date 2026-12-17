@@ -1,9 +1,11 @@
 # Karakeep
 
-**Karakeep** (formerly Hoarder) is a self-hosted bookmark-everything and read-it-later app for links, articles, images, PDFs, and quick notes — complete with official **iOS & Android mobile apps** and Chrome/Firefox browser extensions.
+**Karakeep** (formerly Hoarder) is a self-hosted bookmark and read-it-later app for links, articles, images, PDFs, and quick notes. It includes official iOS and Android apps alongside Chrome and Firefox extensions.
 
-## What Is Pre-Tuned in This Package?
+![Karakeep preview](https://raw.githubusercontent.com/karakeep-app/karakeep/main/screenshots/homepage.png)
 
-- **Modern 2026 Chrome Companion:** Uses the official multi-arch `ghcr.io/karakeep-app/karakeep-chrome:release` (replacing deprecated `alpine-chrome`) with `init: true` for clean full-page screenshots and archives on both `arm64` and `amd64`.
-- **Meilisearch Included:** Ships with `getmeili/meilisearch:v1.55.0` and an automatically generated master key for instant full-text search.
-- **Optional AI Tagging:** Plug in an OpenAI API key or a local Ollama server anytime from Runtipi's app settings — or leave both blank for zero-AI operation.
+## Included in This Package
+
+- **Official Headless Chrome:** Uses multi-arch `ghcr.io/karakeep-app/karakeep-chrome:release` with `init: true` for reliable full-page screenshots and archives on `arm64` and `amd64`.
+- **Meilisearch Included:** Ships with `getmeili/meilisearch` and an auto-generated master key for instant full-text search.
+- **Optional AI Tagging:** Add an OpenAI API key or a local Ollama URL in Runtipi settings, or leave both blank to run without AI.

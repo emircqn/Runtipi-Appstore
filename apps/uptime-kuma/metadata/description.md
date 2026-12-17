@@ -1,9 +1,11 @@
-# Uptime Kuma (v2)
+# Uptime Kuma
 
-**Uptime Kuma** is a sleek, self-hosted uptime monitoring dashboard with public status pages and 90+ notification integrations (including **Ntfy**, Telegram, Discord, Slack, and Email).
+**Uptime Kuma** is a sleek, self-hosted uptime monitoring dashboard with public status pages and over 90 notification integrations including Ntfy, Telegram, Discord, Slack, and Email.
 
-## Highlights
+![Uptime Kuma preview](https://uptime.kuma.pet/img/dark.jpg)
 
-- **Uptime Kuma v2:** Runs the modern v2 release line with improved database performance and UI polish.
-- **Read-Only Docker Monitoring:** Mounts `/var/run/docker.sock:ro` (read-only for least privilege) so you can monitor your Runtipi Docker containers directly alongside HTTP/HTTPS endpoints.
-- **Great Pair With Ntfy:** Point your Uptime Kuma alerts straight to your self-hosted **Ntfy** server for instant phone push notifications.
+## Included in This Package
+
+- **Uptime Kuma v2:** Runs the modern v2 release with improved database performance and updated UI.
+- **Read-Only Docker Checks:** Mounts `/var/run/docker.sock:ro` so you can monitor container health directly alongside HTTP, TCP, DNS, and Ping checks.
+- **Instant Alerts:** Pair with your self-hosted **Ntfy** instance for reliable push notifications.

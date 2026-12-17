@@ -8,8 +8,8 @@
   "port": 8302,
   "version": "35.0.4",
   "tipi_version": 1,
-  "short_desc": "Official Nextcloud pre-tuned with OPcache, Redis, Postgres 17, Cron, and zero admin warnings.",
-  "description": "Self-hosted productivity and cloud storage platform using the official Nextcloud image, pre-configured for all-green security and setup checks on any hardware.",
+  "short_desc": "Self-hosted cloud storage, pre-tuned and ready.",
+  "description": "Official Nextcloud stack pre-tuned with OPcache, PostgreSQL 17, Redis 7.4, Cron, HSTS, and CalDAV/CardDAV redirects for clean admin checks.",
   "author": "Nextcloud GmbH",
   "source": "https://github.com/nextcloud/server",
   "website": "https://nextcloud.com",
@@ -43,10 +43,22 @@
       "required": false,
       "env_variable": "NEXTCLOUD_PHP_MEMORY_LIMIT",
       "options": [
-        { "label": "512M (Raspberry Pi / 2-4GB RAM)", "value": "512M" },
-        { "label": "1G (8GB RAM)", "value": "1G" },
-        { "label": "2G (PC / Server)", "value": "2G" },
-        { "label": "4G (High-Memory Server)", "value": "4G" }
+        {
+          "label": "512M (Raspberry Pi / 2-4GB RAM)",
+          "value": "512M"
+        },
+        {
+          "label": "1G (8GB RAM)",
+          "value": "1G"
+        },
+        {
+          "label": "2G (PC / Server)",
+          "value": "2G"
+        },
+        {
+          "label": "4G (High-Memory Server)",
+          "value": "4G"
+        }
       ]
     },
     {
@@ -57,9 +69,18 @@
       "required": false,
       "env_variable": "NEXTCLOUD_PHP_UPLOAD_LIMIT",
       "options": [
-        { "label": "2 GB", "value": "2G" },
-        { "label": "10 GB (Recommended)", "value": "10G" },
-        { "label": "32 GB", "value": "32G" }
+        {
+          "label": "2 GB",
+          "value": "2G"
+        },
+        {
+          "label": "10 GB (Recommended)",
+          "value": "10G"
+        },
+        {
+          "label": "32 GB",
+          "value": "32G"
+        }
       ]
     },
     {

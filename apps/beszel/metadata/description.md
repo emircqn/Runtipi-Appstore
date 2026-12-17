@@ -1,9 +1,11 @@
 # Beszel
 
-**Beszel** is an ultra-lightweight (~15 MB RAM) server monitoring hub that tracks historical CPU, memory, disk I/O, temperature, network throughput, and per-container Docker stats — ideal for Raspberry Pi and homelab nodes.
+**Beszel** is an ultra-lightweight (~15 MB RAM) monitoring hub that tracks CPU, memory, disk I/O, temperature, network traffic, and per-container Docker statistics across all your servers.
 
-## Highlights
+![Beszel preview](https://henrygd-assets.b-cdn.net/beszel/screenshot.png)
 
-- **Minimal Footprint:** Built in Go with zero heavy time-series database overhead.
-- **Pre-Configured `APP_URL`:** Automatically wired to your Runtipi domain/protocol so alert links work out of the box.
-- **Multi-Host Ready:** Monitor your local Runtipi server as well as any remote VPS or Raspberry Pi by deploying `henrygd/beszel-agent` and pasting the SSH public key shown when adding a system in the Beszel Hub UI.
+## Included in This Package
+
+- **Tiny Footprint:** Written in Go with no heavy time-series database overhead, ideal for Raspberry Pi.
+- **Auto-Wired URL:** Sets `APP_URL` from your Runtipi domain so alert and dashboard links work immediately.
+- **Multi-Host Monitoring:** Add your local server or any remote VPS by running `henrygd/beszel-agent` with the public key shown in the Hub UI.

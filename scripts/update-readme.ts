@@ -35,7 +35,7 @@ const rows = apps.map((app) => {
   return `| <img src="apps/${app.id}/metadata/logo.jpg" alt="${app.name}" width="48" height="48" /> | [**${app.name}**](${link}) | \`${app.version}\` | ${categories} | ${archs} | ${app.short_desc} |`;
 });
 
-const countBlock = `<!-- APPS_COUNT_START -->\n> **${apps.length} curated apps** available — all supporting native \`x-runtipi\` Compose (\`v4.7+\`) and tested for both \`arm64\` (Raspberry Pi) and \`amd64\`.\n<!-- APPS_COUNT_END -->`;
+const countBlock = `<!-- APPS_COUNT_START -->\n> **${apps.length} curated apps** supporting native \`x-runtipi\` Compose (\`v4.7+\`) for both \`arm64\` (Raspberry Pi) and \`amd64\`.\n<!-- APPS_COUNT_END -->`;
 
 const tableBlock = [
   "<!-- APPS_LIST_START -->",

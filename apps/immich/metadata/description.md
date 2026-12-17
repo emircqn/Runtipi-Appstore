@@ -1,10 +1,11 @@
 # Immich
 
-**Immich** is a high-performance, self-hosted photo and video management solution built as a privacy-first alternative to Google Photos.
+**Immich** is a high-performance, self-hosted photo and video backup platform built as a private alternative to Google Photos. Back up media automatically from iOS and Android with AI face recognition and semantic search.
 
-## Highlights
+![Immich preview](https://raw.githubusercontent.com/immich-app/immich/main/design/immich-screenshots.png)
 
-- **Clean Native `x-runtipi` Stack:** Runs the official `immich-server`, `immich-machine-learning`, `redis:7.4-alpine`, and VectorChord `postgres` with proper healthchecks and auto-generated secrets.
-- **Shared Media Storage:** Photos and videos are stored cleanly under `${ROOT_FOLDER_HOST}/media/data/images/immich`, easily browsable via FileBrowser Quantum and straightforward to back up.
-- **Mobile Apps Included:** Official iOS and Android apps support background photo/video backup, local/remote server auto-switching, and facial/semantic search.
-- **ARM64 & AMD64 Ready:** Works on Raspberry Pi 4/5 (4GB–8GB+) as well as x86_64 servers.
+## Included in This Package
+
+- **Complete Native Stack:** Runs official `immich-server`, `immich-machine-learning`, `redis:7.4-alpine`, and VectorChord PostgreSQL with healthchecks and random secrets.
+- **Shared Media Storage:** Saves photos and videos under `${ROOT_FOLDER_HOST}/media/data/images/immich` for easy browsing and backups.
+- **Mobile Auto-Switch:** Official iOS and Android apps support background uploads and automatic switching between local Wi-Fi and remote URLs.

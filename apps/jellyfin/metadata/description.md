@@ -1,16 +1,21 @@
 # Jellyfin
 
-**Jellyfin** is a completely free, open-source media system with no subscriptions, tracking, or paywalls. Stream your movies, TV shows, and music to any phone, TV, or browser.
+**Jellyfin** is a free, open-source media server with no subscriptions, tracking, or paywalls. Organize and stream your movies, TV shows, and music to phones, smart TVs, and web browsers.
 
-## Highlights
+![Jellyfin preview](https://jellyfin.org/assets/images/10.8-home-4a73a92bf90d1eeffa5081201ca9c7bb.png)
 
-- **Shared Media Mounted:** `${ROOT_FOLDER_HOST}/media/data` is pre-mounted at `/media/data` so your media files are immediately ready in Jellyfin libraries and accessible via FileBrowser Quantum.
-- **Auto Published URL:** Automatically sets `JELLYFIN_PublishedServerUrl` to your configured Runtipi domain or LAN address.
-- **Optional Hardware Transcoding:** If your host has an Intel/AMD GPU (`/dev/dri`), you can pass it through cleanly via Runtipi's **User Config** tab:
+## Included in This Package
 
-  ```yaml
-  services:
-    jellyfin:
-      devices:
-        - /dev/dri:/dev/dri
-  ```
+- **Shared Media Mounted:** Pre-mounts `${ROOT_FOLDER_HOST}/media/data` at `/media/data` so your media libraries are ready immediately.
+- **Auto Published URL:** Sets `JELLYFIN_PublishedServerUrl` from your Runtipi domain or LAN address automatically.
+
+## Quick Setup (Optional GPU Transcoding)
+
+If your server has an Intel or AMD GPU (`/dev/dri`), enable hardware transcoding via Runtipi's **User Config** tab:
+
+```yaml
+services:
+  jellyfin:
+    devices:
+      - /dev/dri:/dev/dri
+```
