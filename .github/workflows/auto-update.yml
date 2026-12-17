@@ -35,14 +35,14 @@ jobs:
       - name: Refresh README, format, and validate
         id: check
         run: |
-          if [ -z "$(git status --porcelain)" ]; then
+          if [ -z "$(git status --porcelain -- apps/)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "All apps are already up to date."
             exit 0
           fi
 
           bun run update-readme
-          bunx biome format --write .
+          bunx biome format --write apps/ README.md
           bun run test
           bun run lint:ci
 
@@ -66,7 +66,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add apps/ README.md
           git commit -m "${{ steps.check.outputs.commit_message }}"
           git push origin main
 
