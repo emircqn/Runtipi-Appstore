@@ -1,7 +1,7 @@
 {
-  "_comment": "Auto-update policy per app/service. Database and cache services are locked to 'none' to prevent breaking upgrades.",
+  "_comment": "Auto-update policy per app/service. App services auto-update including major releases; database and cache services remain locked to 'none' to prevent data corruption.",
   "_default": {
-    "lock": "minor"
+    "lock": "major"
   },
   "home-assistant": {
     "images": {
@@ -11,58 +11,53 @@
   },
   "nextcloud": {
     "images": {
-      "nextcloud": { "lock": "patch" },
-      "cron": { "lock": "patch" },
+      "nextcloud": { "lock": "major" },
+      "cron": { "lock": "major" },
       "db-nextcloud": { "lock": "none" },
       "redis-nextcloud": { "lock": "none" }
     }
   },
   "immich": {
     "images": {
-      "immich": { "lock": "minor" },
-      "immich-machine-learning": { "lock": "minor" },
+      "immich": { "lock": "major" },
+      "immich-machine-learning": { "lock": "major" },
       "immich-db": { "lock": "none" },
       "immich-redis": { "lock": "none" }
     }
   },
   "karakeep": {
     "images": {
-      "karakeep": { "lock": "minor" },
+      "karakeep": { "lock": "major" },
       "karakeep-chrome": { "lock": "none" },
       "karakeep-meilisearch": { "lock": "none" }
     }
   },
   "opengym": {
     "images": {
-      "opengym": { "lock": "minor" },
-      "opengym-api": { "lock": "minor" }
+      "opengym": { "lock": "major" },
+      "opengym-api": { "lock": "major" }
     }
   },
   "paperless-ngx": {
     "images": {
-      "paperless-ngx": { "lock": "minor" },
+      "paperless-ngx": { "lock": "major" },
       "paperless-db": { "lock": "none" },
       "paperless-redis": { "lock": "none" },
-      "paperless-gotenberg": { "lock": "patch" },
+      "paperless-gotenberg": { "lock": "minor" },
       "paperless-tika": { "lock": "none" }
     }
   },
   "kan": {
     "images": {
-      "kan": { "lock": "minor" },
-      "kan-migrate": { "lock": "minor" },
+      "kan": { "lock": "major" },
+      "kan-migrate": { "lock": "major" },
       "kan-db": { "lock": "none" }
     }
   },
   "shlink": {
     "images": {
-      "shlink": { "lock": "minor" },
+      "shlink": { "lock": "major" },
       "shlink-db": { "lock": "none" }
-    }
-  },
-  "termix": {
-    "images": {
-      "termix": { "lock": "major" }
     }
   }
 }
