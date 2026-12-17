@@ -5,7 +5,7 @@
   },
   "home-assistant": {
     "images": {
-      "home-assistant": { "lock": "minor" },
+      "home-assistant": { "lock": "major" },
       "hacs-init": { "lock": "none" }
     }
   },
@@ -58,6 +58,11 @@
     "images": {
       "shlink": { "lock": "minor" },
       "shlink-db": { "lock": "none" }
+    }
+  },
+  "termix": {
+    "images": {
+      "termix": { "lock": "major" }
     }
   }
 }

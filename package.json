@@ -9,7 +9,8 @@
     "lint": "biome check --write .",
     "lint:ci": "biome ci --error-on-warnings --no-errors-on-unmatched .",
     "update-readme": "bun ./scripts/update-readme.ts",
-    "update-config": "bun ./scripts/update-config.ts"
+    "update-config": "bun ./scripts/update-config.ts",
+    "auto-update": "bun ./scripts/auto-update.ts"
   },
   "dependencies": {
     "@runtipi/common": "^1.1.3",

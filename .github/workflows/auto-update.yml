@@ -1,0 +1,112 @@
+name: Auto Update Apps
+
+on:
+  schedule:
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: auto-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Check & Update App Images
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Check registries and apply safe updates
+        run: bun ./scripts/auto-update.ts --report-json=/tmp/update-report.json
+
+      - name: Refresh README, format, and validate
+        id: check
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "All apps are already up to date."
+            exit 0
+          fi
+
+          bun run update-readme
+          bunx biome format --write .
+          bun run test
+          bun run lint:ci
+
+          MSG=$(bun -e '
+            const fs = require("node:fs");
+            const r = JSON.parse(fs.readFileSync("/tmp/update-report.json", "utf8"));
+            if (r.updated.length === 1) {
+              const u = r.updated[0];
+              console.log(`chore(${u.appId}): update to ${u.newVersion}`);
+            } else {
+              const list = r.updated.map((u) => `${u.appId} (${u.newVersion})`).join(", ");
+              console.log(`chore(apps): update ${list}`);
+            }
+          ')
+
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "commit_message=$MSG" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push updates
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "${{ steps.check.outputs.commit_message }}"
+          git push origin main
+
+      - name: Notify on major updates (deduplicated)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("node:fs");
+            if (!fs.existsSync("/tmp/update-report.json")) return;
+            const report = JSON.parse(fs.readFileSync("/tmp/update-report.json", "utf8"));
+            if (!report.majorAvailable?.length) return;
+
+            const existing = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100,
+            });
+            const existingTitles = new Set(existing.map((i) => i.title));
+
+            for (const item of report.majorAvailable) {
+              const title = `[Major Update] ${item.appName}: ${item.currentVersion} -> ${item.latestMajor}`;
+              if (existingTitles.has(title)) continue;
+
+              const body = [
+                `A new major release is available for **${item.appName}** (\`${item.appId}\`).`,
+                "",
+                `- **Current version:** \`${item.currentVersion}\``,
+                `- **Latest major version:** \`${item.latestMajor}\``,
+                item.source ? `- **Upstream source:** ${item.source}` : "",
+                "",
+                "Major releases are not auto-applied to avoid breaking upgrades. Review the upstream release notes, then update when ready.",
+              ]
+                .filter(Boolean)
+                .join("\n");
+
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+            }
