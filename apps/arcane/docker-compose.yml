@@ -3,7 +3,7 @@ x-runtipi:
 
 services:
   arcane:
-    image: ghcr.io/getarcaneapp/manager:v3.3.1
+    image: ghcr.io/getarcaneapp/manager:v3.4.0
     cgroup: host
     environment:
       - TZ=${TZ}
