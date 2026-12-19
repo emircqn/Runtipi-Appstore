@@ -20,7 +20,7 @@ services:
       - ${APP_DATA_DIR}/data/config:/config
 
   home-assistant:
-    image: ghcr.io/home-assistant/home-assistant:2026.12.2
+    image: ghcr.io/home-assistant/home-assistant:2026.12.3
     depends_on:
       hacs-init:
         condition: service_completed_successfully
