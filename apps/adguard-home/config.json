@@ -6,8 +6,8 @@
   "exposable": true,
   "dynamic_config": true,
   "port": 8307,
-  "version": "v1.0.2",
-  "tipi_version": 1,
+  "version": "v1.0.3",
+  "tipi_version": 2,
   "short_desc": "Network-wide ad blocker and local DNS server.",
   "description": "Open-source DNS server that blocks ads and trackers across every device on your network, with local DNS rewrites for homelab domains.",
   "author": "AdGuard Team",
@@ -17,7 +17,7 @@
   "supported_architectures": ["arm64", "amd64"],
   "min_tipi_version": "4.7.0",
   "created_at": 1797415200000,
-  "updated_at": 1797415200000,
+  "updated_at": 1797878055761,
   "form_fields": [
     {
       "type": "ip",
