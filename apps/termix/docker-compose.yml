@@ -3,7 +3,7 @@ x-runtipi:
 
 services:
   termix:
-    image: ghcr.io/termix-ssh/termix:26.12.1
+    image: ghcr.io/termix-ssh/termix:26.12.2
     environment:
       - TZ=${TZ}
       - PORT=8080
