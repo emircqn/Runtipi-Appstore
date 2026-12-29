@@ -6,8 +6,8 @@
   "exposable": true,
   "dynamic_config": true,
   "port": 8310,
-  "version": "0.21.2",
-  "tipi_version": 1,
+  "version": "0.22.0",
+  "tipi_version": 2,
   "short_desc": "Lightweight server and Docker monitoring hub.",
   "description": "Minimal server monitoring hub tracking historical CPU, memory, disk, temperature, and Docker container metrics with configurable alerts.",
   "author": "henrygd",
@@ -17,6 +17,6 @@
   "supported_architectures": ["arm64", "amd64"],
   "min_tipi_version": "4.7.0",
   "created_at": 1797415200000,
-  "updated_at": 1797415200000,
+  "updated_at": 1798573328036,
   "form_fields": []
 }
